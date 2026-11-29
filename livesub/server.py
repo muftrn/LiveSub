@@ -24,10 +24,10 @@ class Hub:
             self.loop.call_soon_threadsafe(self._publish, msg)
 
     def _publish(self, msg: dict) -> None:
-        # A slow translation of an old line must not overwrite a newer one.
-        if self.latest is not None and msg.get("id", 0) < self.latest.get("id", 0):
-            return
-        self.latest = msg
+        # A slow translation of an older line is still sent (the phone shows recent lines as
+        # history), but only the newest line is replayed to phones that connect later.
+        if self.latest is None or msg.get("id", 0) >= self.latest.get("id", 0):
+            self.latest = msg
         data = json.dumps(msg, ensure_ascii=False)
         for ws in list(self.clients):
             asyncio.ensure_future(self._send(ws, data))

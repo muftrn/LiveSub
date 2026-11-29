@@ -103,9 +103,12 @@
   }
 
   function onSubtitle(msg) {
-    linesEl.querySelectorAll(".cleared").forEach((el) => el.classList.remove("cleared"));
+    const isNew = !items.some((x) => x.id === msg.id);
+    if (isNew) linesEl.querySelectorAll(".cleared").forEach((el) => el.classList.remove("cleared"));
     let it = items.find((x) => x.id === msg.id);
     if (!it) {
+      // A late update for a line that already scrolled out of the history: ignore it.
+      if (items.length && msg.id < items[items.length - 1].id) return;
       const el = document.createElement("div");
       el.className = "line";
       el.innerHTML = '<div class="tr" dir="auto"></div><div class="orig" dir="auto"></div>';

@@ -142,9 +142,9 @@ def cmd_demo(args) -> int:
     hub, server = start_server(cfg)
 
     if args.headless:  # no window, no screen capture: frames are rendered in memory
-        from .demo import SyntheticSource
+        from .demo import SUBTITLE_REGION, SyntheticSource
 
-        engine = Engine(SyntheticSource(), None, ocr, translator, hub.publish, cfg.interval, log)
+        engine = Engine(SyntheticSource(), SUBTITLE_REGION, ocr, translator, hub.publish, cfg.interval, log)
         engine.start()
         log("Headless demo running. Press Ctrl+C to stop.")
         try:

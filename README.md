@@ -5,7 +5,9 @@ LiveSub reads the subtitles a game already shows, translates them, and puts them
 
 > *Playing a game that has no subtitles in your language? Turn on English subtitles, put your phone next to the TV, and read them in Turkish, Portuguese, Spanish, Arabic...*
 
-<!-- TODO: demo GIF here: game on the left, phone with live translation on the right -->
+![LiveSub demo: English subtitles in a game on the left, live Turkish translation on a phone on the right](docs/demo.gif)
+
+<sub>Recorded with the real pipeline (OCR → translation → phone page) using the built-in demo scene. Regenerate it with `python scripts/record_demo.py`.</sub>
 
 ## How it works
 
@@ -26,6 +28,15 @@ Console / PC / emulator ──► picture ──► LiveSub on your PC
 - **Fast on modest hardware.** About 1 second from subtitle on screen to translation on the phone, tested on a 2017 laptop CPU (i7-8550U) without a usable GPU.
 
 ## Quick start
+
+### Windows, no terminal needed
+
+1. Install [Python 3.11](https://www.python.org/downloads/) and tick **"Add python.exe to PATH"** in the installer.
+2. [Download LiveSub as a ZIP](https://github.com/muftrn/LiveSub/archive/refs/heads/main.zip) and extract it.
+3. Double-click **`install.bat`** (one time, takes a few minutes).
+4. Double-click **`start.bat`** and pick *Try the demo* or *Start live subtitles*.
+
+### Manual install
 
 Requires Python 3.10+ on Windows (macOS/Linux should work but are untested).
 
